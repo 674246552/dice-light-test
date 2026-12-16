@@ -116,7 +116,7 @@ async function saveNow(forceBackup = false) {
     UI.savedAt = d.savedAt || UI.savedAt;
     chan?.postMessage({ savedAt: UI.savedAt });
     setSave('ok');
-  } catch (err) { setSave('err'); toast('保存失败：' + err.message + '（请重新打开「骰子管理器」）', 'err'); }
+  } catch (err) { setSave('err'); toast('保存失败：' + err.message + '（请重新打开「Dice Light」）', 'err'); }
 }
 // 同时开着几个窗口时，一个窗口保存后其他窗口自动刷新
 const chan = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('dice-light-lib') : null;

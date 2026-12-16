@@ -1,5 +1,5 @@
-"""骰子灯光规范库 · 本地服务
-平时双击桌面的「骰子管理器」快捷方式（pythonw server.py --open）：没有黑色窗口，服务在后台运行，
+"""Dice Light · 骰子灯光规范库 · 本地服务
+平时双击桌面的「Dice Light」快捷方式（pythonw server.py --open）：没有黑色窗口，服务在后台运行，
 最后一个软件窗口关掉几秒后自动退出。「启动灯光规范库.bat」是带黑色窗口的调试启动方式。
   · 提供软件界面（app/ 目录）
   · 把灯光规范库保存在 data/library.json（每次修改自动保存；旧版本留在 data/backups/，最多保留 60 份）
@@ -24,8 +24,8 @@ BACKUP_GAP = 120  # 秒：两次备份至少间隔这么久（连续编辑不会
 OPEN = '--open' in sys.argv
 WATCH = OPEN or '--watch' in sys.argv  # 所有窗口关掉后自动退出（--watch：只退出、不自己开窗口，测试用）
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-PORT = int(args[0]) if args else 8810
-SIGNATURE = 'dice-light-spec-library'
+PORT = int(args[0]) if args else 8820
+SIGNATURE = 'dice-light-local'
 
 for d in (DATA, BACKUPS, EXPORTS):
     os.makedirs(d, exist_ok=True)
@@ -187,7 +187,7 @@ def open_app(url):
                 r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
                 r'C:\Program Files\Microsoft\Edge\Application\msedge.exe'):
         if os.path.exists(exe):
-            prof = os.path.join(la or ROOT, 'DiceLightLibrary', 'edge' if 'msedge' in exe else 'chrome')
+            prof = os.path.join(la or ROOT, 'DiceLight', 'edge' if 'msedge' in exe else 'chrome')
             subprocess.Popen([exe, f'--app={url}', '--window-size=1600,960', f'--user-data-dir={prof}',
                               '--no-first-run', '--no-default-browser-check'])
             return
@@ -234,7 +234,7 @@ if __name__ == '__main__':
     else:
         sys.exit('找不到可用端口')
     url = f'http://127.0.0.1:{p}/'
-    print('骰子灯光规范库')
+    print('Dice Light · 骰子灯光规范库')
     print(f'地址：{url}')
     print(f'数据：{DB}')
     if WATCH:
