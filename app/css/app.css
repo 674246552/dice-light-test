@@ -385,3 +385,44 @@ input.color { width: 34px; height: 30px; padding: 2px; border-radius: 7px; borde
 
 /* 窄屏：详情缩窄 */
 @media (max-width: 1360px) { :root { --detail: 380px; --side: 212px; } .grid-suite { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); } .search { width: 220px; } }
+
+/* 窄窗口里把侧栏移到顶部，给灯效列表和预览各留一栏。 */
+@media (max-width: 1100px) {
+  #app { grid-template-columns: minmax(0, 1fr) min(50%, 400px); grid-template-rows: auto minmax(0, 1fr); }
+  #side { grid-column: 1 / -1; flex-flow: row wrap; align-items: center; border: 0; border-bottom: 1px solid var(--line); }
+  .brand { border: 0; padding: 10px 14px; gap: 8px; }
+  .brand-die { width: 34px; height: 34px; }
+  .side-foot, #dev { display: flex; align-items: center; flex-wrap: wrap; border: 0; padding: 4px 8px; }
+  .side-foot { margin-left: auto; }
+  .dev-t b, .nav-h, .nav-btn.on::before { display: none; }
+  #nav { order: 1; flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 4px; padding: 0 10px 8px; }
+  .nav-btn { width: auto; gap: 5px; padding: 6px 8px; font-size: 13px; }
+  .nav-btn.on { color: var(--gold-ink); background: var(--gold-soft); }
+  #main { overflow: auto; }
+  #main-inner { flex: 1 0 auto; }
+  .bar, .toolbar { flex-wrap: wrap; gap: 8px; padding: 12px 14px; align-items: center; }
+  .bar h1 { font-size: 19px; }
+  .toolbar { padding-top: 0; }
+  .search { flex: 1 1 150px; min-width: 0; }
+  #grid { padding: 14px; overflow: visible; }
+  .grid-suite { grid-template-columns: minmax(0, 1fr); }
+  #tray { padding: 10px 14px; grid-template-columns: minmax(0, 1fr); }
+  .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .slot .st span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ed { display: block; overflow: auto; }
+  .gen-opts, .modal-foot { flex-wrap: wrap; }
+}
+@media (max-width: 850px) {
+  #save-state[data-s=ok], .nav-btn .cnt, .bar p { display: none; }
+  .nav-btn { padding: 6px; }
+  .d-head h2 { font-size: 18px; }
+  .d-actions .btn { padding: 6px 8px; font-size: 13px; }
+  .d-stage { height: 245px; }
+  .d-net { width: 88px; height: 66px; }
+}
+@media (max-width: 619px) {
+  #app { display: block; overflow: auto; }
+  .side-foot { margin: 0; }
+  #main { max-height: 65vh; }
+  #detail { border-left: 0; border-top: 1px solid var(--line); }
+}
