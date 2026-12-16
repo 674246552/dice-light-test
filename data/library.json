@@ -1,0 +1,1624 @@
+{
+ "version": 2,
+ "prefs": {
+  "combo": {},
+  "defaults": {
+   "pickup": "b001hyis",
+   "toss": "b011s6mf",
+   "shake": "b018spe1",
+   "land": "b026g2bj",
+   "result": "b0336chr",
+   "suite": "smxpq0465sd9n0"
+  }
+ },
+ "effects": [
+  {
+   "id": "b001hyis",
+   "name": "暖白柔光呼吸",
+   "state": "pickup",
+   "tags": [
+    "柔和",
+    "通用"
+   ],
+   "desc": "拿起骰子时暖白色柔和呼吸，像握住一盏小灯。",
+   "loops": 255,
+   "trans": 0,
+   "layers": [
+    {
+     "type": "breath",
+     "blend": "override",
+     "intensity": 140,
+     "mask": "all",
+     "dur": 1000,
+     "delay": 0,
+     "fade": 0,
+     "keys": [
+      [
+       0,
+       "#ffe6b0"
+      ]
+     ],
+     "scroll": 0,
+     "spread": 0,
+     "byFace": false,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    }
+   ],
+   "source": "builtin",
+   "origin": "幸运7",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "b011s6mf",
+   "name": "白金彗星",
+   "state": "toss",
+   "tags": [
+    "彗星",
+    "快"
+   ],
+   "desc": "白金色彗星绕骰子飞转，加白色闪点，像一颗流星。",
+   "loops": 255,
+   "trans": 0,
+   "layers": [
+    {
+     "type": "fill",
+     "blend": "override",
+     "intensity": 230,
+     "mask": "all",
+     "dur": 280,
+     "delay": 0,
+     "fade": 0,
+     "keys": [
+      [
+       0,
+       "#ffffff"
+      ],
+      [
+       36,
+       "#ffc21a"
+      ],
+      [
+       96,
+       "#ff7a1a"
+      ],
+      [
+       150,
+       "#000000"
+      ],
+      [
+       255,
+       "#000000"
+      ]
+     ],
+     "scroll": 10,
+     "spread": 10,
+     "byFace": false,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    },
+    {
+     "type": "noise",
+     "blend": "add",
+     "intensity": 230,
+     "mask": "all",
+     "dur": 280,
+     "delay": 0,
+     "fade": 0,
+     "keys": [
+      [
+       0,
+       "#ffffff"
+      ]
+     ],
+     "scroll": 0,
+     "spread": 0,
+     "byFace": false,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    }
+   ],
+   "source": "builtin",
+   "origin": "幸运7",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "b018spe1",
+   "name": "彩旗光带绕圈",
+   "state": "shake",
+   "tags": [
+    "摇晃联动",
+    "派对"
+   ],
+   "desc": "彩旗四色光带绕骰子转，摇得越猛转得越快、越亮。",
+   "loops": 255,
+   "trans": 0,
+   "layers": [
+    {
+     "type": "fill",
+     "blend": "override",
+     "intensity": 255,
+     "mask": "all",
+     "dur": 700,
+     "delay": 0,
+     "fade": 0,
+     "keys": [
+      [
+       0,
+       "#ff3c5a"
+      ],
+      [
+       64,
+       "#ffc21a"
+      ],
+      [
+       128,
+       "#1fe0b0"
+      ],
+      [
+       192,
+       "#ff7a1a"
+      ],
+      [
+       255,
+       "#ff3c5a"
+      ]
+     ],
+     "scroll": 10,
+     "spread": 10,
+     "byFace": false,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 30,
+     "idle": 110,
+     "hue": false
+    }
+   ],
+   "source": "builtin",
+   "origin": "幸运7",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "b026g2bj",
+   "name": "红光一闪 · 彩虹律动",
+   "state": "land",
+   "tags": [
+    "冲击",
+    "彩虹"
+   ],
+   "desc": "触桌一瞬红光闪一次，随后按面彩虹 + 白色闪点，直到停稳。",
+   "loops": 1,
+   "trans": 0,
+   "layers": [
+    {
+     "type": "fill",
+     "blend": "override",
+     "intensity": 230,
+     "mask": "all",
+     "dur": 300,
+     "delay": 0,
+     "fade": 0,
+     "keys": [
+      [
+       0,
+       "#ff2a2a"
+      ],
+      [
+       70,
+       "#ff2a2a"
+      ],
+      [
+       255,
+       "#000000"
+      ]
+     ],
+     "scroll": 10,
+     "spread": 0,
+     "byFace": false,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    },
+    {
+     "type": "rainbow",
+     "blend": "override",
+     "intensity": 230,
+     "mask": "all",
+     "dur": 6000,
+     "delay": 260,
+     "fade": 150,
+     "keys": [],
+     "scroll": 120,
+     "spread": 10,
+     "byFace": true,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    },
+    {
+     "type": "noise",
+     "blend": "add",
+     "intensity": 190,
+     "mask": "all",
+     "dur": 6000,
+     "delay": 260,
+     "fade": 0,
+     "keys": [
+      [
+       0,
+       "#ffffff"
+      ]
+     ],
+     "scroll": 0,
+     "spread": 0,
+     "byFace": false,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    }
+   ],
+   "source": "builtin",
+   "origin": "幸运7",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "b0336chr",
+   "name": "彩虹留一秒 · 暖白点数",
+   "state": "result",
+   "tags": [
+    "点数",
+    "通用"
+   ],
+   "desc": "停稳后彩虹再留 1 秒，然后只亮顶面点数（暖白）。",
+   "loops": 1,
+   "trans": 0,
+   "layers": [
+    {
+     "type": "rainbow",
+     "blend": "override",
+     "intensity": 230,
+     "mask": "all",
+     "dur": 1000,
+     "delay": 0,
+     "fade": 0,
+     "keys": [],
+     "scroll": 20,
+     "spread": 10,
+     "byFace": true,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    },
+    {
+     "type": "noise",
+     "blend": "add",
+     "intensity": 190,
+     "mask": "all",
+     "dur": 1000,
+     "delay": 0,
+     "fade": 0,
+     "keys": [
+      [
+       0,
+       "#ffffff"
+      ]
+     ],
+     "scroll": 0,
+     "spread": 0,
+     "byFace": false,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    },
+    {
+     "type": "fill",
+     "blend": "override",
+     "intensity": 235,
+     "mask": "topPips",
+     "dur": 60000,
+     "delay": 1000,
+     "fade": 300,
+     "keys": [
+      [
+       0,
+       "#ffe6b0"
+      ]
+     ],
+     "scroll": 0,
+     "spread": 0,
+     "byFace": false,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    }
+   ],
+   "source": "builtin",
+   "origin": "幸运7",
+   "createdAt": 0,
+   "updatedAt": 0
+  },
+  {
+   "id": "emxpuy4hvk8vd8",
+   "name": "熔岩烈焰·拿起",
+   "state": "pickup",
+   "tags": [
+    "熔岩烈焰"
+   ],
+   "desc": "主色柔和呼吸",
+   "loops": 255,
+   "trans": 0,
+   "layers": [
+    {
+     "type": "breath",
+     "blend": "override",
+     "intensity": 138,
+     "mask": "all",
+     "dur": 1004,
+     "delay": 0,
+     "fade": 0,
+     "keys": [
+      [
+       0,
+       "#ff2200"
+      ]
+     ],
+     "scroll": 0,
+     "spread": 0,
+     "byFace": false,
+     "sameColor": false,
+     "onMs": 120,
+     "noise": {
+      "freq": 14,
+      "freqVar": 4,
+      "on": 40,
+      "onVar": 20
+     },
+     "keepBg": true,
+     "rate": 0,
+     "idle": null,
+     "hue": false
+    }
+   ],
+   "source": "split",
+   "origin": "熔岩烈焰",
+   "createdAt": 1797409062211,
+   "updatedAt": 1797409062211
+  }
+ ],
+ "suites": [
+  {
+   "id": "smxpq0465sd9n0",
+   "name": "炫彩舞动",
+   "theme": "dance",
+   "sig": "dance",
+   "kind": "generated",
+   "favorite": true,
+   "desc": "彩虹随节拍舞动，白光踩点闪烁 · 标准",
+   "palette": [
+    "#ff3c6e",
+    "#ffc21a",
+    "#2bf0a0",
+    "#3c8cff",
+    "#c04dff"
+   ],
+   "energy": 1,
+   "seed": 20261216,
+   "createdAt": 1797400757021,
+   "parts": {
+    "pickup": {
+     "id": "emxpq04645yyp8",
+     "name": "炫彩舞动·拿起",
+     "state": "pickup",
+     "tags": [
+      "炫彩舞动"
+     ],
+     "desc": "主题色带慢转",
+     "loops": 255,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 101,
+       "mask": "all",
+       "dur": 2834,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ff3c6e"
+        ],
+        [
+         51,
+         "#ffc21a"
+        ],
+        [
+         102,
+         "#2bf0a0"
+        ],
+        [
+         153,
+         "#3c8cff"
+        ],
+        [
+         204,
+         "#c04dff"
+        ],
+        [
+         255,
+         "#ff3c6e"
+        ]
+       ],
+       "scroll": 10,
+       "spread": 10,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "炫彩舞动",
+     "createdAt": 1797400757020,
+     "updatedAt": 1797400757020
+    },
+    "shake": {
+     "id": "emxpq046454tcj",
+     "name": "炫彩舞动·摇晃",
+     "state": "shake",
+     "tags": [
+      "炫彩舞动"
+     ],
+     "desc": "彩虹流转加速",
+     "loops": 255,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "rainbow",
+       "blend": "override",
+       "intensity": 230,
+       "mask": "all",
+       "dur": 915,
+       "delay": 0,
+       "fade": 0,
+       "keys": [],
+       "scroll": 10,
+       "spread": 10,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 40,
+       "idle": 90,
+       "hue": true
+      }
+     ],
+     "source": "generated",
+     "origin": "炫彩舞动",
+     "createdAt": 1797400757020,
+     "updatedAt": 1797400757020
+    },
+    "toss": {
+     "id": "emxpq0465y3bom",
+     "name": "炫彩舞动·抛出",
+     "state": "toss",
+     "tags": [
+      "炫彩舞动"
+     ],
+     "desc": "底色上高速频闪",
+     "loops": 255,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 64,
+       "mask": "all",
+       "dur": 400,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ff3c6e"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "blink",
+       "blend": "add",
+       "intensity": 235,
+       "mask": "all",
+       "dur": 96,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ffffff"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 35,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "炫彩舞动",
+     "createdAt": 1797400757021,
+     "updatedAt": 1797400757021
+    },
+    "land": {
+     "id": "emxpq0465zuyjg",
+     "name": "炫彩舞动·落地",
+     "state": "land",
+     "tags": [
+      "炫彩舞动"
+     ],
+     "desc": "冲击闪光 → 彩虹律动",
+     "loops": 1,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 230,
+       "mask": "all",
+       "dur": 300,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ffffff"
+        ],
+        [
+         70,
+         "#ffffff"
+        ],
+        [
+         255,
+         "#000000"
+        ]
+       ],
+       "scroll": 10,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "rainbow",
+       "blend": "override",
+       "intensity": 216,
+       "mask": "all",
+       "dur": 6000,
+       "delay": 260,
+       "fade": 150,
+       "keys": [],
+       "scroll": 120,
+       "spread": 10,
+       "byFace": true,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "noise",
+       "blend": "add",
+       "intensity": 202,
+       "mask": "all",
+       "dur": 6000,
+       "delay": 260,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ffffff"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "炫彩舞动",
+     "createdAt": 1797400757021,
+     "updatedAt": 1797400757021
+    },
+    "result": {
+     "id": "emxpq046503lkc",
+     "name": "炫彩舞动·展示结果",
+     "state": "result",
+     "tags": [
+      "炫彩舞动"
+     ],
+     "desc": "三连闪 → 顶面点数",
+     "loops": 1,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 230,
+       "mask": "all",
+       "dur": 1361,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#000000"
+        ],
+        [
+         22,
+         "#ff3c6e"
+        ],
+        [
+         60,
+         "#000000"
+        ],
+        [
+         100,
+         "#ff3c6e"
+        ],
+        [
+         140,
+         "#000000"
+        ],
+        [
+         180,
+         "#ff3c6e"
+        ],
+        [
+         255,
+         "#000000"
+        ]
+       ],
+       "scroll": 10,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "noise",
+       "blend": "add",
+       "intensity": 202,
+       "mask": "all",
+       "dur": 1700,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ffffff"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 235,
+       "mask": "topPips",
+       "dur": 60000,
+       "delay": 1500,
+       "fade": 300,
+       "keys": [
+        [
+         0,
+         "#ffe6b0"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "炫彩舞动",
+     "createdAt": 1797400757021,
+     "updatedAt": 1797400757021
+    },
+    "show": {
+     "id": "emxpq0465x7lgi",
+     "name": "炫彩舞动·演出",
+     "state": "show",
+     "tags": [
+      "炫彩舞动"
+     ],
+     "desc": "彩虹踩着四拍舞动，白光点缀",
+     "loops": 255,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "rainbow",
+       "blend": "override",
+       "intensity": 212,
+       "mask": "all",
+       "dur": 1716,
+       "delay": 0,
+       "fade": 0,
+       "keys": [],
+       "scroll": 20,
+       "spread": 20,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "fill",
+       "blend": "add",
+       "intensity": 138,
+       "mask": "all",
+       "dur": 1582,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#000000"
+        ],
+        [
+         2,
+         "#ffffff"
+        ],
+        [
+         24,
+         "#000000"
+        ],
+        [
+         66,
+         "#ffffff"
+        ],
+        [
+         88,
+         "#000000"
+        ],
+        [
+         130,
+         "#ffffff"
+        ],
+        [
+         152,
+         "#000000"
+        ],
+        [
+         193,
+         "#ffffff"
+        ],
+        [
+         215,
+         "#000000"
+        ]
+       ],
+       "scroll": 10,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "noise",
+       "blend": "add",
+       "intensity": 202,
+       "mask": "all",
+       "dur": 2000,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ffffff"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 20,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "炫彩舞动",
+     "createdAt": 1797400757021,
+     "updatedAt": 1797400757021
+    }
+   },
+   "moved": {}
+  },
+  {
+   "id": "smxpusccmvtld5",
+   "name": "熔岩烈焰",
+   "theme": "lava",
+   "sig": "lava",
+   "kind": "generated",
+   "favorite": false,
+   "desc": "深红熔岩翻滚，火星四溅 · 标准",
+   "palette": [
+    "#ff2200",
+    "#ff6a00",
+    "#ffb000",
+    "#ff3d00"
+   ],
+   "energy": 1,
+   "seed": 973817524,
+   "createdAt": 1797408792454,
+   "parts": {
+    "pickup": {
+     "id": "emxpusccmo0z7g",
+     "name": "熔岩烈焰·拿起",
+     "state": "pickup",
+     "tags": [
+      "熔岩烈焰"
+     ],
+     "desc": "主色柔和呼吸",
+     "loops": 255,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "breath",
+       "blend": "override",
+       "intensity": 138,
+       "mask": "all",
+       "dur": 1004,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ff2200"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "熔岩烈焰",
+     "createdAt": 1797408792454,
+     "updatedAt": 1797408792454
+    },
+    "shake": {
+     "id": "emxpusccmx05jv",
+     "name": "熔岩烈焰·摇晃",
+     "state": "shake",
+     "tags": [
+      "熔岩烈焰"
+     ],
+     "desc": "主题色带绕圈加速",
+     "loops": 255,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 235,
+       "mask": "all",
+       "dur": 710,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ff2200"
+        ],
+        [
+         64,
+         "#ff6a00"
+        ],
+        [
+         128,
+         "#ffb000"
+        ],
+        [
+         191,
+         "#ff3d00"
+        ],
+        [
+         255,
+         "#ff2200"
+        ]
+       ],
+       "scroll": -10,
+       "spread": 10,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 30,
+       "idle": 110,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "熔岩烈焰",
+     "createdAt": 1797408792454,
+     "updatedAt": 1797408792454
+    },
+    "toss": {
+     "id": "emxpusccmqwx4k",
+     "name": "熔岩烈焰·抛出",
+     "state": "toss",
+     "tags": [
+      "熔岩烈焰"
+     ],
+     "desc": "底色上高速频闪",
+     "loops": 255,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 64,
+       "mask": "all",
+       "dur": 400,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ff2200"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "blink",
+       "blend": "add",
+       "intensity": 235,
+       "mask": "all",
+       "dur": 114,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ff2a00"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 35,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "熔岩烈焰",
+     "createdAt": 1797408792454,
+     "updatedAt": 1797408792454
+    },
+    "land": {
+     "id": "emxpusccm7ywty",
+     "name": "熔岩烈焰·落地",
+     "state": "land",
+     "tags": [
+      "熔岩烈焰"
+     ],
+     "desc": "白闪 → 暗底闪点",
+     "loops": 1,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 230,
+       "mask": "all",
+       "dur": 260,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#000000"
+        ],
+        [
+         40,
+         "#ffffff"
+        ],
+        [
+         255,
+         "#000000"
+        ]
+       ],
+       "scroll": 10,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 129,
+       "mask": "all",
+       "dur": 6000,
+       "delay": 220,
+       "fade": 150,
+       "keys": [
+        [
+         0,
+         "#3a0800"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "noise",
+       "blend": "add",
+       "intensity": 202,
+       "mask": "all",
+       "dur": 6000,
+       "delay": 220,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ffd23f"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 16,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "熔岩烈焰",
+     "createdAt": 1797408792454,
+     "updatedAt": 1797408792454
+    },
+    "result": {
+     "id": "emxpusccmm1lr2",
+     "name": "熔岩烈焰·展示结果",
+     "state": "result",
+     "tags": [
+      "熔岩烈焰"
+     ],
+     "desc": "闪点爆发 → 顶面点数",
+     "loops": 1,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 120,
+       "mask": "all",
+       "dur": 900,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#3a0800"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "noise",
+       "blend": "add",
+       "intensity": 235,
+       "mask": "all",
+       "dur": 900,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ffd23f"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 26,
+        "freqVar": 4,
+        "on": 30,
+        "onVar": 10
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 235,
+       "mask": "topPips",
+       "dur": 60000,
+       "delay": 700,
+       "fade": 300,
+       "keys": [
+        [
+         0,
+         "#ffb347"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "熔岩烈焰",
+     "createdAt": 1797408792454,
+     "updatedAt": 1797408792454
+    },
+    "show": {
+     "id": "emxpusccm77ra4",
+     "name": "熔岩烈焰·演出",
+     "state": "show",
+     "tags": [
+      "熔岩烈焰"
+     ],
+     "desc": "熔岩翻滚，火星飞溅，热浪起伏",
+     "loops": 255,
+     "trans": 0,
+     "layers": [
+      {
+       "type": "fill",
+       "blend": "override",
+       "intensity": 193,
+       "mask": "all",
+       "dur": 5188,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ff2200"
+        ],
+        [
+         64,
+         "#ff6a00"
+        ],
+        [
+         128,
+         "#ffb000"
+        ],
+        [
+         191,
+         "#ff3d00"
+        ],
+        [
+         255,
+         "#ff2200"
+        ]
+       ],
+       "scroll": 10,
+       "spread": 10,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "breath",
+       "blend": "add",
+       "intensity": 101,
+       "mask": "all",
+       "dur": 2839,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ff8800"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 14,
+        "freqVar": 4,
+        "on": 40,
+        "onVar": 20
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      },
+      {
+       "type": "noise",
+       "blend": "add",
+       "intensity": 235,
+       "mask": "all",
+       "dur": 2000,
+       "delay": 0,
+       "fade": 0,
+       "keys": [
+        [
+         0,
+         "#ffd23f"
+        ]
+       ],
+       "scroll": 0,
+       "spread": 0,
+       "byFace": false,
+       "sameColor": false,
+       "onMs": 120,
+       "noise": {
+        "freq": 20,
+        "freqVar": 4,
+        "on": 80,
+        "onVar": 40
+       },
+       "keepBg": true,
+       "rate": 0,
+       "idle": null,
+       "hue": false
+      }
+     ],
+     "source": "generated",
+     "origin": "熔岩烈焰",
+     "createdAt": 1797408792454,
+     "updatedAt": 1797408792454
+    }
+   },
+   "moved": {
+    "pickup": "emxpuy4hvk8vd8"
+   }
+  }
+ ],
+ "savedAt": "2026-12-16T16:17:42"
+}
