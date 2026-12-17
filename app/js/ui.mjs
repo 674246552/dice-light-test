@@ -31,12 +31,18 @@ function add(el, kids) {
 
 // ---------- 提示 ----------
 let toastT = 0;
-export function toast(msg, kind = '') {
+// 保存下一次修改或载入其他窗口的修改后，旧操作不能再覆盖当前数据。
+export function dismissUndo() {
+  const button = $('#toast .undo');
+  if (button) { button.remove(); $('#toast').className = ''; }
+}
+export function toast(msg, kind = '', undo = null) {
   const t = $('#toast');
   t.textContent = msg;
+  if (undo) t.append(h('button.link.undo', { onclick: undo }, '撤销'));
   t.className = 'show ' + kind;
   clearTimeout(toastT);
-  toastT = setTimeout(() => { t.className = ''; }, kind === 'err' ? 4200 : 2400);
+  toastT = setTimeout(() => { t.className = ''; dismissUndo(); }, undo ? 10000 : kind === 'err' ? 4200 : 2400);
 }
 
 // ---------- 弹窗 ----------
@@ -44,7 +50,7 @@ export function modal({ title, body, actions = [], wide = false, cls = '', onClo
   const root = $('#modal-root');
   const box = h('div.modal' + (wide ? '.wide' : '') + (cls ? '.' + cls : ''));
   const close = (v) => { wrap.remove(); document.removeEventListener('keydown', esc); onClose?.(v); };
-  const esc = (e) => { if (e.key === 'Escape' && root.lastChild === wrap) close(null); };
+  const esc = (e) => { if (e.key === 'Escape' && !e.isComposing && root.lastChild === wrap) close(null); };
   const wrap = h('div.modal-wrap', { onmousedown: (e) => { if (e.target === wrap) close(null); } }, box);
   box.append(
     h('div.modal-head', h('h3', title), h('button.icon-btn.x', { title: '关闭 (Esc)', onclick: () => close(null), html: ICON.x })),
@@ -52,7 +58,12 @@ export function modal({ title, body, actions = [], wide = false, cls = '', onClo
   );
   if (actions.length) {
     box.append(h('div.modal-foot', actions.map((a) => h('button.btn' + (a.primary ? '.primary' : '') + (a.danger ? '.danger' : ''), {
-      onclick: async () => { const r = a.run ? await a.run() : a.value; if (r !== false) close(r ?? a.value ?? true); },
+      onclick: async () => {
+        // 取消按钮的 null / false 原样返回。只有校验函数返回 false 时才保留弹窗。
+        if (!a.run) return close(a.value === undefined ? true : a.value);
+        const r = await a.run();
+        if (r !== false) close(r ?? a.value ?? true);
+      },
     }, a.label))));
   }
   root.append(wrap);
@@ -60,16 +71,47 @@ export function modal({ title, body, actions = [], wide = false, cls = '', onClo
   setTimeout(() => box.querySelector('input,textarea')?.focus(), 30);
   return { close, box };
 }
-export function confirmBox(title, text, { ok = '确定', danger = false } = {}) {
+export function confirmBox(title, text, { ok = '确定', danger = false, focusOk = false } = {}) {
   return new Promise((res) => {
-    modal({ title, body: h('p.confirm-text', text), actions: [{ label: '取消', value: false }, { label: ok, primary: !danger, danger, value: true }], onClose: (v) => res(!!v) });
+    const { box } = modal({ title, body: h('p.confirm-text', text), actions: [{ label: '取消', value: false }, { label: ok, primary: !danger, danger, value: true }], onClose: (v) => res(!!v) });
+    if (focusOk) $('.modal-foot button:last-child', box).focus();
   });
 }
-export function promptBox(title, label, value = '') {
+export function promptBox(title, label, value = '', ok = '确定') {
   return new Promise((res) => {
-    const inp = h('input.inp', { value, onkeydown: (e) => { if (e.key === 'Enter') { m.close(inp.value.trim()); } } });
-    const m = modal({ title, body: h('label.field', h('span', label), inp), actions: [{ label: '取消', value: null }, { label: '确定', primary: true, run: () => inp.value.trim() || false }], onClose: (v) => res(v || null) });
+    const inp = h('input.inp', { value, onkeydown: (e) => {
+      if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('.primary', m.box).click(); }
+    } });
+    const m = modal({ title, body: h('label.field', h('span', label), inp), actions: [
+      { label: '取消', value: null },
+      { label: ok, primary: true, run: () => {
+        const text = inp.value.trim();
+        if (text) return text;
+        inp.focus();
+        toast('请输入内容', 'err');
+        return false;
+      } },
+    ], onClose: (v) => res(v || null) });
+    inp.select();
   });
+}
+
+// 卡片上的铅笔和详情标题共用同一入口，避免触发卡片的选中、试灯或替换操作。
+export function renameButton(item, kind, save, showName = false) {
+  const label = '重命名' + kind;
+  const btn = h(showName ? 'button.rename' : 'button.icon-btn.xs.rename', {
+    title: showName ? item.name + ' · ' + label + '（F2）' : label,
+    'aria-label': label + '「' + item.name + '」',
+    ondblclick: (ev) => ev.stopPropagation(),
+    onclick: async (ev) => {
+      ev.stopPropagation();
+      const name = await promptBox(label, kind + '名称', item.name, '保存');
+      if (!name || name === item.name) return;
+      if (!btn.isConnected) return toast('资源库已刷新，请重新选择后改名', 'err');
+      save(item, name);
+    },
+  }, showName ? h('span', item.name) : null, h('span.i', { html: ICON.edit }));
+  return btn;
 }
 
 // ---------- 动画循环：所有画布共用一个 rAF ----------
@@ -128,6 +170,7 @@ export const ICON = {
   layers: sv('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'),
   wand: sv('<path d="M4 20L15 9"/><path d="M15 3v3M18 6h3M19.5 2.5l-1.5 1.5M12 6l1.5 1.5"/>'),
   eye: sv('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  panel: sv('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/><path d="M17 8h1m-1 4h1"/>'),
   link: sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
   filter: sv('<path d="M4 5h16l-6 7.5V18l-4 2v-7.5z"/>'),
   sun: sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),

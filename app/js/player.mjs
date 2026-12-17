@@ -1,6 +1,6 @@
 /* 预览播放器：3D 骰子 + 展开图 + 分层时间轴
  * 单个灯效：循环播放；整体光效：按 拿起 → 摇晃 → 抛出 → 落地 → 展示结果 连贯演示 */
-import { prepare, evaluate, timing, N, TYPES, rateCapable } from './engine.mjs';
+import { prepare, evaluate, timing, N, TYPES, rateBound } from './engine.mjs';
 import { drawDie, drawNet } from './render.mjs';
 import { fitCanvas, onFrame } from './ui.mjs';
 import { GL_OK, Die3D, renderThumb } from './die3d.mjs';
@@ -22,11 +22,18 @@ export function previewLen(e) {
   return Math.min(tm.end, viewWindow(e) + 900);
 }
 const GAP = 700; // 单次灯效播完后黑一下再重播
+const isBound = (e) => e.layers.some((l) => rateBound(l) || l.hue || (l.idle != null && l.idle !== ''));
 
 // 连贯演示里每个状态占的时间（毫秒）
 export const SEQ_MS = { pickup: 1800, shake: 2600, toss: 800, land: 1500, result: 3400 };
 
 export class Player {
+  get playing() { return this._playing; }
+  set playing(value) {
+    if (this._playing === value) return;
+    this._playing = value;
+    this.onPlaying?.(value);
+  }
   constructor({ die, net, timeline, size = 300 }) {
     this.cDie = die; this.cNet = net; this.cTl = timeline; this.size = size;
     this.top = 6; this.yaw = -0.62; this.pitch = 0.5; this.autoRotate = true;
@@ -41,18 +48,26 @@ export class Player {
   setEffect(e) {
     this.mode = e ? 'single' : 'none'; this.e = e; this.prep = e ? prepare(e) : null;
     this.len = e ? previewLen(e) : 0; this.win = e ? viewWindow(e) : 1000;
-    this.bound = !!e?.layers.some((l) => (rateCapable(l) && l.rate > 10) || (l.idle != null && l.idle !== ''));
+    this.bound = e && isBound(e);
     this.t = 0; this.playing = true;
   }
+  setPortable(clip) {
+    this.mode = 'portable'; this.clip = clip; this.len = clip.duration;
+    this.restart();
+  }
   // parts: {pickup: effect, ...}；只播有内容的状态
-  setSequence(parts) {
+  setSequence(parts, { trim = false } = {}) {
     this.mode = 'seq';
-    this.seq = ['pickup', 'shake', 'toss', 'land', 'result'].filter((k) => parts[k]).map((k) => ({ key: k, e: parts[k], prep: prepare(parts[k]), ms: SEQ_MS[k] }));
+    this.seq = ['pickup', 'shake', 'toss', 'land', 'result'].filter(k => parts[k]).map(key => {
+      const e = parts[key], time = timing(e);
+      const ms = trim && !time.infinite ? Math.min(time.end, SEQ_MS[key]) : SEQ_MS[key];
+      return { key, e, prep: prepare(e), ms };
+    });
     this.len = this.seq.reduce((n, s) => n + s.ms, 0);
     this.bound = false;
     this.t = 0; this.playing = true; this.segIdx = -1;
   }
-  restart() { this.t = 0; this.playing = true; }
+  restart() { this.t = 0; this.segIdx = -1; this.playing = true; }
   bindDrag(c) {
     let drag = null;
     c.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y: ev.clientY, yaw: this.yaw, pitch: this.pitch }; c.setPointerCapture(ev.pointerId); this.autoRotateWas = this.autoRotate; this.autoRotate = false; });
@@ -74,7 +89,10 @@ export class Player {
       if (this.bound && this.autoShake) shake = 4.5 + 4.5 * Math.sin(now / 900);
       const tt = this.t > this.len ? -1 : this.t;
       if (tt < 0) this.cols.fill(0); else evaluate(this.prep, tt, { top: this.top, shake }, this.cols);
-    } else if (this.mode === 'seq') {
+    } else if (this.mode === 'portable') {
+      this.t %= this.len;
+      this.clip.draw(this.t, { top: this.top, shake }, this.cols);
+    } else if (this.mode === 'seq' && this.seq.length) {
       if (this.t >= this.len) { if (this.loop) this.t = 0; else { this.t = this.len - 1; this.playing = false; } }
       let acc = 0, i = 0;
       for (; i < this.seq.length; i++) { if (this.t < acc + this.seq[i].ms) break; acc += this.seq[i].ms; }
@@ -84,9 +102,11 @@ export class Player {
       evaluate(s.prep, lt, { top: this.top, shake }, this.cols);
       if (i !== this.segIdx) { this.segIdx = i; this.onSeg?.(s.key, i); }
       this.segProgress = lt / s.ms;
+      this.onProgress?.(i, this.segProgress);
     } else this.cols.fill(0);
     this.curShake = shake;
-    this.draw();
+    // 收起详情时保留播放进度和联动事件，跳过零尺寸画布的绘制。
+    if (this.cDie.clientWidth && this.cDie.clientHeight) this.draw();
   }
   draw() {
     const c = this.cDie, W = c.clientWidth || this.size, H = c.clientHeight || this.size;
@@ -158,7 +178,11 @@ const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserve
 
 export function thumb(canvas, effects, opt = {}) {
   // effects：一个或多个（整体光效一排小骰子）
-  const list = (Array.isArray(effects) ? effects : [effects]).map((e) => e && { e, prep: prepare(e), len: previewLen(e), bound: e.layers.some((l) => (rateCapable(l) && l.rate > 10) || (l.idle != null && l.idle !== '')), off: Math.random() * 1000 });
+  const list = (Array.isArray(effects) ? effects : [effects]).map((e) => {
+    if (!e) return null;
+    if (e.draw) return { clip: e, len: e.duration, off: 0 };
+    return { prep: prepare(e), len: previewLen(e), bound: isBound(e), off: Math.random() * 1000 };
+  });
   const T = { canvas, list, visible: !io, top: opt.top || 6, cols: new Float32Array(N * 3), t0: performance.now() };
   canvas.__thumb = T; thumbs.add(T); io?.observe(canvas);
   return T;
@@ -186,8 +210,9 @@ onFrame((now) => {
     T.list.forEach((it, i) => {
       if (!it) return;
       let t = now - T.t0 + it.off;
-      if (it.len !== Infinity) { t %= it.len + GAP; if (t > it.len) t = -1; }
-      if (t < 0) T.cols.fill(0);
+      if (it.len !== Infinity) t %= it.len + (it.clip ? 0 : Math.min(GAP, it.len / 3));
+      if (it.clip) it.clip.draw(t, { top: T.top, shake: 4 }, T.cols);
+      else if (t > it.len) T.cols.fill(0);
       else evaluate(it.prep, t, { top: T.top, shake: it.bound ? 4.5 + 4.5 * Math.sin(now / 900 + i) : 0 }, T.cols);
       if (!fresh && it.last && !changed(T.cols, it.last)) return; // 颜色没变就不重画
       (it.last ||= new Float32Array(T.cols.length)).set(T.cols);

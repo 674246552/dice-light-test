@@ -1,8 +1,8 @@
 /* 骰子灯光规范库 · 光效生成器
- * 一次生成一套「整体光效」：拿起 / 摇晃 / 抛出 / 落地 / 展示结果 五个状态灯效 + 一段纯观赏的演出灯效。
+ * 一次生成一套「整体光效」：拿起 / 摇晃 / 抛出 / 落地 / 展示效果 五个状态灯效 + 一段纯观赏的演出灯效。
  * 主题决定配色与气质（节奏、闪点颜色、演出的编排），随机种子决定每个状态从哪种模板变化而来，所以同一主题每次生成都不一样。
  * 生成的结果就是普通的灯效规范，可以拆分、编辑、移入状态库。 */
-import { newLayer, uid, hsvHex, rgbOf, rgb2hsv, intToHex, hexToInt, effectBytes, MAX_CLIP } from './engine.mjs';
+import { newLayer, uid, hsvHex, rgbOf, rgb2hsv, intToHex, hexToInt, effectBytes, MAX_CLIP, stateName } from './engine.mjs';
 
 const BLACK = '#000000', WHITE = '#ffffff';
 
@@ -107,7 +107,7 @@ export function generateSuite(theme, energy = 1, seed = (Math.random() * 2 ** 31
   // 方案 0 的色带需要持续到停稳：用长时长 + 单次的写法
   if (parts.land.fixLoops) parts.land.layers[1].dur = 6000, parts.land.layers[1].scroll = 60 * (parts.land.layers[1].scroll < 0 ? -1 : 1);
 
-  // ---- 展示结果 ----
+  // ---- 展示效果 ----
   parts.result = [
     () => ({ loops: 1, layers: [fill(B, { dur: 1000, spread: 10, scroll: 20, intensity: I(230) }), sparkle(T.spark, { dur: 1000 }), pips(T.pip, { delay: 1000, fade: 300 })], note: '色带收尾 → 顶面点数' }),
     () => ({ loops: 1, layers: [fill([[0, BLACK], [22, p[0]], [60, BLACK], [100, p[0]], [140, BLACK], [180, p[0]], [255, BLACK]], { dur: tm(1500) }), sparkle(T.spark, { dur: 1700, intensity: I(220) }), pips(T.pip, { delay: 1500, fade: 300 })], note: '三连闪 → 顶面点数' }),
@@ -120,7 +120,7 @@ export function generateSuite(theme, energy = 1, seed = (Math.random() * 2 ** 31
 
   const out = {};
   for (const [k, v] of Object.entries(parts)) {
-    out[k] = { id: uid(), name: `${T.name}·${{ pickup: '拿起', shake: '摇晃', toss: '抛出', land: '落地', result: '展示结果', show: '演出' }[k]}`, state: k, tags: [T.name], desc: v.note, loops: v.loops, trans: 0, layers: v.layers, source: 'generated', origin: T.name, createdAt: Date.now(), updatedAt: Date.now() };
+    out[k] = { id: uid(), name: `${T.name}·${stateName(k)}`, state: k, tags: [T.name], desc: v.note, loops: v.loops, trans: 0, layers: v.layers, source: 'generated', origin: T.name, createdAt: Date.now(), updatedAt: Date.now() };
     // 超过单段 240 字节就去掉最后一层（理论上不会发生，保险）
     while (effectBytes(out[k]) > MAX_CLIP && out[k].layers.length > 1) out[k].layers.pop();
   }

@@ -3,34 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dice Light · 骰子灯光规范库</title>
-<script>document.documentElement.dataset.theme = localStorage.getItem('dice-theme') || 'dark';</script>
+<title>Dice Light · 灯效库与主题 · V9</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('dice-theme') || 'dark'; } catch {}</script>
 <link rel="icon" type="image/png" href="icons/dice-64.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/library.css">
 </head>
 <body>
+<section id="startup" role="status" aria-live="polite">
+  <img src="icons/dice-128.png" alt="" width="76" height="76">
+  <h1>正在打开 Dice Light</h1>
+  <p>正在加载灯效库和主题…</p>
+  <button class="btn primary" hidden onclick="location.reload()">重新加载</button>
+</section>
 <div id="app">
-  <aside id="side">
+  <aside id="side" translate="no">
     <div class="brand">
       <div class="brand-die"><img src="icons/dice-128.png" alt=""></div>
-      <div><b>骰子灯光规范库</b><span>DICE LIGHT SPEC · D6V3</span></div>
+      <div><b>骰子灯光规范库</b><span>DICE LIGHT · V9</span></div>
     </div>
     <nav id="nav"></nav>
     <div class="side-foot">
       <div id="dev"></div>
       <div class="foot-row"><button id="btn-settings" class="side-link"></button><div id="theme-slot"></div></div>
-      <div id="save-state" data-s="ok">已保存</div>
+      <div id="save-state">正在加载…</div>
     </div>
   </aside>
   <main id="main">
     <div id="main-inner"></div>
-    <div id="tray"></div>
+    <div id="tray" translate="no"></div>
   </main>
   <section id="detail"></section>
 </div>
 <div id="modal-root"></div>
 <div id="toast"></div>
 <script src="lib/three/three.min.js"></script>
-<script type="module" src="js/app.mjs"></script>
+<script src="js/startup.js"></script>
 </body>
 </html>

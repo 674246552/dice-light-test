@@ -31,7 +31,8 @@ export function buildScene(lights) {
   const entries = Object.entries(lights);
   range(entries.length, 1, 40, '灯效数量');
   const clips = entries.map(([, spec]) => spec instanceof Uint8Array ? spec : animation(spec));
-  for (const clip of clips) range(clip.length, 1, 240, '动画字节数');
+  // 走 V9 配置分块上传，按整库限长。240 B 只限制单包调试指令。
+  for (const clip of clips) range(clip.length, 1, 2048 - 36, '动画字节数');
   const size = range(36 + clips.reduce((n, clip) => n + clip.length, 0), 36, 2048, '灯库字节数');
   const data = new Uint8Array(size), v = new DataView(data.buffer);
   v.setUint16(0, 0xd1ce, true); data[2] = 9; data[5] = clips.length;
@@ -46,5 +47,6 @@ export function buildScene(lights) {
     for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
   }
   crc = ~crc >>> 0; v.setUint32(offset, crc, true);
-  return {data, crc, indices: new Map(entries.map(([name], i) => [name, i]))};
+  const continuous = new Set(entries.filter((_, i) => clips[i][0] === 0).map(([name]) => name));
+  return {data, crc, continuous, indices: new Map(entries.map(([name], i) => [name, i]))};
 }
